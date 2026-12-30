@@ -43,7 +43,8 @@
       var n = num(el.value, c.tipo);
       if (isNaN(n) || (c.min != null && n < c.min) || (c.max != null && n > c.max)) {
         if (!err) err = c.label + (c.min != null && c.max != null ? ": entre " + fmt(c.min) + " y " + fmt(c.max) : ": revisa el número");
-      }
+        el.setAttribute("aria-invalid", "true");
+      } else el.removeAttribute("aria-invalid");
       v[c.id] = n;
     });
     return { v: v, err: err };
@@ -63,7 +64,7 @@
       var el = $("r-" + o.id);
       if (!el) return;
       if (o.tipo === "tabla") {
-        var t = r[o.id] || [], h = "<tr>" + o.columnas.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") + "</tr>";
+        var t = r[o.id] || [], h = "<tr>" + o.columnas.map(function (c) { return "<th scope=\"col\">" + c[1] + "</th>"; }).join("") + "</tr>";
         t.slice(0, 600).forEach(function (fila) {
           h += "<tr>" + o.columnas.map(function (c) { return "<td>" + fmt(fila[c[0]], c[2]) + "</td>"; }).join("") + "</tr>";
         });
@@ -86,7 +87,8 @@
     var l = leer(), p = new URLSearchParams();
     C.campos.forEach(function (c) { var el = $("f-" + c.id); p.set(c.id, c.tipo === "check" ? (el.checked ? "1" : "0") : el.value); });
     var u = location.origin + location.pathname + "?" + p.toString();
-    if (navigator.share) navigator.share({ title: document.title, url: u }).catch(function () {});
+    var r0 = $("r-" + C.resultados[0].id), et = r0 && r0.parentNode.firstChild, tx = r0 && r0.textContent !== "—" && C.resultados[0].tipo !== "tabla" ? (et && et.nodeType === 3 ? et.textContent.trim() + ": " : "") + r0.textContent : "";
+    if (navigator.share) navigator.share({ title: document.title, text: tx, url: u }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { comp.textContent = "¡Enlace copiado!"; });
   });
 })();
@@ -96,7 +98,7 @@
 
 // Celular: barra fija con el resultado principal mientras el recuadro de resultado no se ve.
 (function(){try{var res=document.getElementById("res");if(!res||!("IntersectionObserver" in window))return;var r1=res.querySelector(".r1 b");if(!r1)return;
-var m=document.createElement("div");m.id="mini";m.hidden=true;m.setAttribute("role","button");m.setAttribute("aria-label","Ver el resultado completo");
+var m=document.createElement("button");m.type="button";m.id="mini";m.hidden=true;m.setAttribute("aria-label","Ver el resultado completo");
 var t=document.createElement("span");t.textContent=(res.querySelector(".r1").firstChild||{}).textContent||"Resultado";var v=document.createElement("b");m.appendChild(t);m.appendChild(v);document.body.appendChild(m);
 var tocado=false,visible=true;function pinta(){v.textContent=r1.textContent;m.hidden=visible||!tocado||r1.textContent==="—";}
 document.querySelectorAll("form.calc input, form.calc select").forEach(function(el){el.addEventListener("input",function(){tocado=true;pinta();});el.addEventListener("change",function(){tocado=true;pinta();});});
