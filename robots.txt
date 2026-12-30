@@ -7,3 +7,4 @@ Sitemap: https://calculadorasclaras.github.io/estoicismo-practico/sitemap.xml
 Sitemap: https://calculadorasclaras.github.io/menu-semanal/sitemap.xml
 Sitemap: https://calculadorasclaras.github.io/calculadora-pan-dulce/sitemap.xml
 Sitemap: https://calculadorasclaras.github.io/cuanto-gasto-fumando/sitemap.xml
+Sitemap: https://calculadorasclaras.github.io/mostrador/sitemap.xml
