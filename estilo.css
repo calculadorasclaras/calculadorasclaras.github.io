@@ -9,7 +9,7 @@ a{color:var(--a)}
 .top nav a{margin-left:14px;font-size:15px;text-decoration:none;color:var(--g)}
 .migas{font-size:14px;color:var(--g);margin:16px 0 0}.migas a{color:var(--g)}
 h1{font-size:30px;line-height:1.2;margin:10px 0 8px}
-h2{font-size:22px;margin:34px 0 8px}
+h2{font-size:22px;margin:34px 0 8px}.h3{font-size:19px;margin:22px 0 8px}
 .bajada{font-size:18px;color:#33415c;margin:0 0 18px}
 .calc{background:var(--f);border:1px solid var(--b);border-radius:14px;padding:18px}
 .calc label{display:block;font-weight:600;font-size:15px;margin:0 0 12px}
